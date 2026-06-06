@@ -1,0 +1,117 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>霓虹堆叠者 - 挑战极限</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&display=swap');
+        
+        body {
+            font-family: 'Orbitron', sans-serif;
+            background-color: #050505;
+            color: #fff;
+            overflow: hidden;
+            touch-action: none;
+        }
+
+        .neon-text {
+            text-shadow: 0 0 5px #fff, 0 0 10px #fff, 0 0 20px #0ff, 0 0 30px #0ff, 0 0 40px #0ff;
+        }
+
+        .neon-box {
+            box-shadow: 0 0 5px #0ff, 0 0 10px #0ff, inset 0 0 5px #0ff;
+        }
+
+        .btn-primary {
+            background: linear-gradient(45deg, #00f260, #0575e6);
+            border: none;
+            color: white;
+            padding: 15px 32px;
+            text-align: center;
+            text-decoration: none;
+            display: inline-block;
+            font-size: 16px;
+            margin: 4px 2px;
+            cursor: pointer;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 242, 96, 0.4);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 242, 96, 0.6);
+        }
+
+        .btn-primary:active {
+            transform: translateY(1px);
+        }
+
+        #gameCanvas {
+            background: radial-gradient(circle at center, #1a1a2e 0%, #000000 100%);
+            box-shadow: 0 0 20px rgba(0, 255, 255, 0.2);
+        }
+
+        .modal {
+            backdrop-filter: blur(5px);
+        }
+    </style>
+</head>
+<body class="h-screen w-screen flex flex-col items-center justify-center relative">
+
+    <!-- 顶部UI -->
+    <div class="absolute top-0 left-0 w-full p-4 flex justify-between items-start z-10 pointer-events-none">
+        <div class="flex flex-col">
+            <span class="text-xs text-gray-400 uppercase tracking-widest">Current Score</span>
+            <span id="scoreDisplay" class="text-4xl font-bold text-white neon-text">0</span>
+        </div>
+        <div class="flex flex-col items-end">
+            <span class="text-xs text-gray-400 uppercase tracking-widest">Best Score</span>
+            <span id="bestScoreDisplay" class="text-xl font-bold text-yellow-400">0</span>
+        </div>
+    </div>
+
+    <!-- 游戏画布 -->
+    <canvas id="gameCanvas" class="rounded-lg border border-gray-800"></canvas>
+
+    <!-- 开始菜单 -->
+    <div id="startMenu" class="absolute inset-0 bg-black/80 flex flex-col items-center justify-center z-20 modal">
+        <h1 class="text-5xl md:text-7xl font-black mb-2 text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-blue-600 neon-text text-center">NEON<br>STACKER</h1>
+        <p class="text-gray-300 mb-8 text-sm md:text-base text-center max-w-md px-4">
+            点击屏幕或按下空格键放置方块。<br>完美堆叠以获得高分！
+        </p>
+        <button id="startBtn" class="btn-primary text-xl font-bold uppercase tracking-wider">
+            <i class="fas fa-play mr-2"></i> 开始挑战
+        </button>
+        <div class="mt-8 text-xs text-gray-500">
+            <i class="fas fa-coins mr-1"></i> 观看广告可获得双倍积分 (模拟)
+        </div>
+    </div>
+
+    <!-- 游戏结束菜单 -->
+    <div id="gameOverMenu" class="hidden absolute inset-0 bg-red-900/90 flex flex-col items-center justify-center z-30 modal">
+        <h2 class="text-4xl font-bold text-white mb-2">GAME OVER</h2>
+        <div class="bg-black/50 p-6 rounded-lg mb-8 text-center border border-red-500/30">
+            <p class="text-gray-300 text-sm uppercase">本次得分</p>
+            <p id="finalScore" class="text-5xl font-bold text-white mb-4">0</p>
+            <p class="text-gray-300 text-sm uppercase">历史最高</p>
+            <p id="finalBestScore" class="text-2xl font-bold text-yellow-400">0</p>
+        </div>
+        
+        <div class="flex flex-col gap-4 w-64">
+            <button id="watchAdBtn" class="bg-yellow-500 hover:bg-yellow-600 text-black font-bold py-3 px-6 rounded-full transition transform hover:scale-105 shadow-lg shadow-yellow-500/50">
+                <i class="fas fa-video mr-2"></i> 看广告复活 (模拟)
+            </button>
+            <button id="restartBtn" class="bg-white hover:bg-gray-200 text-black font-bold py-3 px-6 rounded-full transition transform hover:scale-105">
+                <i class="fas fa-redo mr-2"></i> 再玩一次
+            </button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
